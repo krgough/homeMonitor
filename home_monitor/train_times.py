@@ -298,9 +298,9 @@ def get_departures(from_crs, to_crs, timeout=TIMEOUT):
     return results
 
 
-def get_delays(from_crs, to_crs):
+def get_delays(from_crs, to_crs, timeout=TIMEOUT):
     """Get Departure Delays"""
-    departures = get_departures(from_crs, to_crs)
+    departures = get_departures(from_crs, to_crs, timeout=timeout)
     if departures:
         return [d for d in departures if d['etd'] != "On time"]
     return ["NO_SERVICES_FOUND"]

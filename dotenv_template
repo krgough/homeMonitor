@@ -1,9 +1,9 @@
 # DOTENV TEMPLATE
 # Copy this file to .env and enter your details for the parameters below
-# DO NOT COMMIT THE .env FILE to githubu
+# DO NOT COMMIT THE .env FILE to github
 
 # National Rail Token for API access
-NATIONAL_RAIL_TOKEN='<you-national-rail-token>
+NATIONAL_RAIL_TOKEN='<you-national-rail-token>'
 
 # Hive Credentials 
 HIVE_USERNAME='<your-hive-username>'
