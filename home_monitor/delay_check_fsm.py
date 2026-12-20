@@ -16,6 +16,7 @@ import home_monitor.config as cfg
 LOGGER = logging.getLogger(__name__)
 
 TRAIN_DELAYS_CHECK_INTERVAL = 60 * 10
+TRAIN_DELAYS_TIMEOUT = 3  # seconds
 
 
 # pylint: disable=too-many-arguments,too-many-positional-arguments,too-few-public-methods
@@ -35,7 +36,7 @@ class State:
         sched_on = cfg.schedule_check(cfg.TRAIN_DELAY_INDICATION_SCHEDULE)
 
         if sched_on:
-            delays = tt.get_delays(self.from_station, self.to_station)
+            delays = tt.get_delays(self.from_station, self.to_station, timeout=TRAIN_DELAYS_TIMEOUT)
             for delay in delays:
                 LOGGER.debug(delay)
         else:
