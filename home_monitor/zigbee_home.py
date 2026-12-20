@@ -275,7 +275,7 @@ class WindowDoorSensor(ZigbeeDevice):
                 self.online = True
                 self.put_event(SystemEvents.DEVICE.DEVICE_ONLINE)
                 LOGGER.info("%s: online", self.name)
-    
+
     def checkin_event(self):
         """Set the last checkin time of the device"""
         self.last_checkin = time.time()
@@ -469,16 +469,16 @@ def build_device_dict(coordinator, devices, event_q):
 
 class ZigbeeHome:
     """ Class for interacting with zigbee devices on 'home' network """
-    def __init__(self, name, event_q):
+    def __init__(self, name, event_q, devices=None, port=cfg.HOME_ZB_PORT):
 
-        self.coordinator = at.ZigbeeCmdNode(name="zb_home", port=cfg.HOME_ZB_PORT)
+        self.coordinator = at.ZigbeeCmdNode(name=name, port=port)
         self.name = name
         self.event_q = event_q
         self.last_battery_report = 0
 
         self.device_list = build_device_dict(
             coordinator=self.coordinator,
-            devices=cfg.HOME_ZB_DEVICES,
+            devices=devices,
             event_q=self.event_q
         )
 
