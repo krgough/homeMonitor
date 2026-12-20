@@ -211,8 +211,8 @@ def get_station_name(crs_code):
 
 def get_arrivals(from_crs, to_crs, timeout=TIMEOUT):
     """Get the arrivals boards for the given station"""
-    transport = Transport(timeout=timeout)
     try:
+        transport = Transport(timeout=timeout, operation_timeout=timeout)
         client = Client(wsdl=WSDL, settings=SETTINGS, transport=transport)
         res = client.service.GetArrivalBoard(
             numRows=10,
@@ -255,9 +255,8 @@ def get_arrivals(from_crs, to_crs, timeout=TIMEOUT):
 
 def get_departures(from_crs, to_crs, timeout=TIMEOUT):
     """Get the departure board for the given stations"""
-    transport = Transport(timeout=timeout)
     try:
-        transport = Transport(timeout=timeout)
+        transport = Transport(timeout=timeout, operation_timeout=timeout)
         client = Client(wsdl=WSDL, settings=SETTINGS, transport=transport)
         res = client.service.GetDepartureBoard(
             numRows=10,
