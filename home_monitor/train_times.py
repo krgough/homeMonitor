@@ -43,6 +43,7 @@ from dotenv import load_dotenv
 import requests
 from tabulate import tabulate
 from zeep import Client, Settings, xsd
+from zeep.transports import Transport
 
 LOGGER = logging.getLogger(__name__)
 
@@ -66,6 +67,7 @@ WSDL = 'http://lite.realtime.nationalrail.co.uk/OpenLDBWS/wsdl.aspx?ver=2021-11-
 
 # Try to parse invalid xml as best as possible (even if there are errors)
 SETTINGS = Settings(strict=False)
+TIMEOUT = 5
 
 # history = HistoryPlugin()
 # client = Client(wsdl=WSDL, settings=settings, plugins=[history])
@@ -207,16 +209,22 @@ def get_station_name(crs_code):
     return None
 
 
-def get_arrivals(from_crs, to_crs):
+def get_arrivals(from_crs, to_crs, timeout=TIMEOUT):
     """Get the arrivals boards for the given station"""
-    client = Client(wsdl=WSDL, settings=SETTINGS)
-    res = client.service.GetArrivalBoard(
-        numRows=10,
-        crs=to_crs.upper(),
-        filterCrs=from_crs.upper(),
-        filterType='from',
-        _soapheaders=[HEADER_VALUE]
-    )
+    transport = Transport(timeout=timeout)
+    try:
+        client = Client(wsdl=WSDL, settings=SETTINGS, transport=transport)
+        res = client.service.GetArrivalBoard(
+            numRows=10,
+            crs=to_crs.upper(),
+            filterCrs=from_crs.upper(),
+            filterType='from',
+            _soapheaders=[HEADER_VALUE]
+        )
+    except requests.exceptions.RequestException as e:
+        LOGGER.error("Error fetching arrival board: %s", e)
+        return []
+
     LOGGER.debug(res)
     try:
         services = res.trainServices.service
@@ -245,16 +253,23 @@ def get_arrivals(from_crs, to_crs):
     return results
 
 
-def get_departures(from_crs, to_crs):
+def get_departures(from_crs, to_crs, timeout=TIMEOUT):
     """Get the departure board for the given stations"""
-    client = Client(wsdl=WSDL, settings=SETTINGS)
-    res = client.service.GetDepartureBoard(
-        numRows=10,
-        crs=from_crs.upper(),
-        filterCrs=to_crs.upper(),
-        filterType='to',
-        _soapheaders=[HEADER_VALUE]
-    )
+    transport = Transport(timeout=timeout)
+    try:
+        transport = Transport(timeout=timeout)
+        client = Client(wsdl=WSDL, settings=SETTINGS, transport=transport)
+        res = client.service.GetDepartureBoard(
+            numRows=10,
+            crs=from_crs.upper(),
+            filterCrs=to_crs.upper(),
+            filterType='to',
+            _soapheaders=[HEADER_VALUE]
+        )
+    except requests.exceptions.RequestException as e:
+        LOGGER.error("Error fetching departure board: %s", e)
+        return []
+
     LOGGER.debug(res)
     try:
         services = res.trainServices.service
