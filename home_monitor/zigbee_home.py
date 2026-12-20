@@ -469,7 +469,7 @@ def build_device_dict(coordinator, devices, event_q):
 
 class ZigbeeHome:
     """ Class for interacting with zigbee devices on 'home' network """
-    def __init__(self, name, devices, port, event_q):
+    def __init__(self, name, event_q, devices=None, port=cfg.HOME_ZB_PORT):
 
         self.coordinator = at.ZigbeeCmdNode(name=name, port=port)
         self.name = name
