@@ -446,7 +446,11 @@ def main():
     hive_devs = {"hive_bulb": hive_bulb, "hive_sitt_group": hive_sitt_group}
 
     # Start the Home Zigbee threads
-    home = zb_home.ZigbeeHome(name="Home Zigbee", event_q=system_event_q)
+    # First start network for all devcices except buttons
+    home = zb_home.ZigbeeHome(name="Home Zigbee", port=cfg.HOME_ZB_PORT, devices=cfg.HOME_ZB_DEVICES, event_q=system_event_q)
+
+    # Then start network for buttons only - they don't plat well with the siren
+    home_buttons = zb_home.ZigbeeHome(name="Button Zigbee", port=cfg.BUTTON_ZB_PORT, devices=cfg.BUTTON_ZB_DEVICES, event_q=system_event_q)
 
     # Start the FSMs
     freezer_alarm_fsm = FreezerAlarmFSM(name="FreezerAlarmFSM", event_q=system_event_q)
@@ -465,7 +469,8 @@ def main():
         "SecurityAlarmFSM": security_alarm_fsm,
         "DelayCheckerFSM": delay_checker_fsm,
         "Hive Zigbee": hive,
-        "Home Zigbee": home
+        "Home Zigbee": home,
+        "Button Zigbee": home_buttons
     }
     for device in list(fsm_dict.values()):
         for thread in device.thread_pool:
