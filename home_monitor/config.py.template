@@ -39,7 +39,8 @@ GPIO_CHANNEL = 4
 ZB_BAUD = 115200
 
 # Zigbee Dongle for Button Network
-HOME_ZB_PORT = "/dev/serial/by-id/your-button-network-dongle-id"
+HOME_ZB_PORT = "/dev/serial/by-id/your-siren-and-devices-network-dongle-id"
+BUTTON_ZB_PORT =  "/dev/serial/by-id/your-button-network-dongle-id"
 
 # Zigbee Dongle for Hive Network
 HIVE_ZB_PORT = "/dev/serial/by-id/your-hive-network-dongle-id"
@@ -73,16 +74,19 @@ HOME_ZB_DEVICES = [
         "freezer": True
     },
     {
-        "eui": "00158D0001CB141A",
-        "ep_id": "01",
-        "name": "Button",
-        "type": "Button"
-    },
-    {
         "eui": "CCCCCCFFFEB99522",
         "ep_id": "01",
         "name": "Siren",
         "type": "Siren"
+    },
+]
+
+BUTTON_ZB_DEVICES = [
+    {
+        "eui": "00158D0001CB141A",
+        "ep_id": "01",
+        "name": "Button",
+        "type": "Button"
     },
 ]
 
